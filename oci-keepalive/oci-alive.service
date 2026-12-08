@@ -1,0 +1,21 @@
+[Unit]
+Description=OCI keep-alive (adaptive CPU/Memory occupancy)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=/etc/oci-alive/env
+ExecStart=/usr/bin/python3 /usr/local/bin/oci-alive.py --mode ${ALIVE_MODE}
+Restart=on-failure
+RestartSec=10
+KillMode=mixed
+TimeoutStopSec=15
+Nice=10
+IOSchedulingClass=idle
+# 内存模式下本进程会持有大量内存；真到 OOM 时优先牺牲它，保业务
+OOMScoreAdjust=200
+
+[Install]
+WantedBy=multi-user.target

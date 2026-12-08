@@ -1,0 +1,13 @@
+# 保活模式：cpu / mem / both
+ALIVE_MODE=both
+# 阈值：低于 ALIVE_START 触发，补到 ALIVE_TARGET，大于等于 ALIVE_STOP 释放
+ALIVE_START=25
+ALIVE_TARGET=30
+ALIVE_STOP=40
+# 采样间隔（秒）
+ALIVE_INTERVAL=5
+# 内存每块大小（MB）、最大占用比例（%）、释放后冷却（秒）、增长死区（百分点）
+ALIVE_MEM_STEP_MB=64
+ALIVE_MEM_CAP_PCT=50
+ALIVE_COOLDOWN=60
+ALIVE_MEM_DEADBAND=0.5
